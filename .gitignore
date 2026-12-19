@@ -8,3 +8,6 @@ demo-app/ios/
 demo-app/.expo/
 .DS_Store
 __pycache__/
+
+# The Scout test account, written by the workflow from the TEST_LOGIN secret
+briefs/test-login.md

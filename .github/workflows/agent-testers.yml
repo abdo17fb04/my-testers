@@ -337,6 +337,12 @@ jobs:
           sudo iptables -I OUTPUT -m owner --gid-owner noinet ! -o lo -j REJECT
           sudo ip6tables -I OUTPUT -m owner --gid-owner noinet ! -o lo -j REJECT
 
+      # Scout app: the test account comes from the TEST_LOGIN secret into a file the agent may read
+      # (briefs/**). It is never committed and never uploaded.
+      - name: Test login (TEST_LOGIN secret)
+        env: { TEST_LOGIN: "${{ secrets.TEST_LOGIN }}" }
+        run: if [ -n "$TEST_LOGIN" ]; then printf '%s\n' "$TEST_LOGIN" > briefs/test-login.md; fi
+
       - name: Emulator + agent
         uses: reactivecircus/android-emulator-runner@v2
         env:
@@ -471,6 +477,12 @@ jobs:
           BUG_REPORT: ${{ inputs.bug_report }}
           GH_TOKEN: ${{ secrets.SOURCE_REPO_TOKEN || github.token }}
         run: bash scripts/bug_report.sh
+
+      # Scout app: the test account comes from the TEST_LOGIN secret into a file the agent may read
+      # (briefs/**). It is never committed and never uploaded.
+      - name: Test login (TEST_LOGIN secret)
+        env: { TEST_LOGIN: "${{ secrets.TEST_LOGIN }}" }
+        run: if [ -n "$TEST_LOGIN" ]; then printf '%s\n' "$TEST_LOGIN" > briefs/test-login.md; fi
 
       - name: Agent
         env:
